@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Gado</title>
+<meta name="theme-color" content="#182240">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon.png">
+<style>
+:root{--navy:#182240;--gold:#c9a227;--bg:#f4f6fb;--me:#d9e8d0;--them:#fff}
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,"Segoe UI",Tahoma,sans-serif;background:var(--bg);color:#222}
+header{background:var(--navy);color:#fff;padding:14px;text-align:center}
+header h1{margin:0;font-size:22px;letter-spacing:2px}
+main{max-width:680px;margin:0 auto;padding:12px 12px 190px}
+#composer{position:fixed;bottom:58px;right:0;left:0;z-index:60;background:#fff;box-shadow:0 -1px 6px rgba(0,0,0,.1)}
+#msgs::after{content:"";display:block;clear:both}
+.card{background:#fff;border-radius:14px;padding:16px;margin:10px 0;box-shadow:0 1px 4px rgba(0,0,0,.08)}
+.btn{background:var(--gold);color:#fff;border:0;border-radius:10px;padding:11px 16px;font-size:16px;cursor:pointer;width:100%;margin-top:10px}
+.btn.ghost{background:#fff;color:var(--navy);border:1px solid var(--navy)}
+input{width:100%;padding:11px;border:1px solid #ccc;border-radius:10px;font-size:16px;margin:6px 0}
+label{font-size:14px;color:#666}.muted{color:#777;font-size:14px}
+.row{display:flex;justify-content:space-between;align-items:center;padding:12px 4px;border-bottom:1px solid #eee;cursor:pointer}
+.avatar{width:44px;height:44px;border-radius:50%;background:var(--navy);color:#fff;display:flex;align-items:center;justify-content:center;font-size:19px;margin-left:10px}
+.msg{max-width:78%;padding:9px 13px;border-radius:16px;margin:6px 0;clear:both;line-height:1.6;word-break:break-word}
+.msg.me{background:var(--me);float:left;border-bottom-left-radius:4px}
+.msg.them{background:var(--them);float:right;border-bottom-right-radius:4px;box-shadow:0 1px 2px rgba(0,0,0,.08)}
+.msg img{max-width:100%;border-radius:10px;display:block}
+.msg audio{max-width:230px}
+.time{font-size:11px;color:#888;margin-top:3px}
+.composer{background:#fff;padding:8px;display:flex;gap:6px;align-items:center}
+.composer input{flex:1;margin:0;background:#fff;color:#222;min-width:0}
+.iconbtn{background:var(--navy);color:#fff;border:0;border-radius:50%;width:44px;height:44px;font-size:19px;cursor:pointer;flex:none}
+.iconbtn.rec{background:#b3261e}
+.toast{position:fixed;bottom:80px;right:50%;transform:translateX(50%);background:#222;color:#fff;padding:10px 18px;border-radius:999px;display:none;z-index:9}
+.conv-main{flex:1;min-width:0}
+.conv-name{font-size:16px}
+.conv-preview{color:#777;font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin-top:2px}
+.conv-side{display:flex;flex-direction:column;align-items:center;gap:4px;flex:none;margin-right:8px}
+.conv-time{color:#999;font-size:11px;white-space:nowrap}
+.unread-badge{background:#25d366;color:#fff;border-radius:999px;min-width:22px;height:22px;padding:0 6px;display:inline-flex;align-items:center;justify-content:center;font-size:12px;font-weight:bold;line-height:1;box-shadow:0 1px 3px rgba(0,0,0,.25)}
+.row.has-unread .conv-name,.row.has-unread .conv-preview{font-weight:bold;color:#111}
+.row.has-unread{background:#f0f9f0;border-radius:10px}
+</style>
+</head>
+<body>
+<header><h1>⭐ Gado</h1></header>
+<main id="app"></main>
+<div id="composer"></div>
+<div class="toast" id="toast"></div>
+<script src="config.js"></script>
+<script src="supabase.js"></script>
+<script src="app.js?v=unread-badge-1"></script>
+</body>
+</html>
