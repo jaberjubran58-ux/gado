@@ -1,4 +1,4 @@
-// Gado service worker — v3 (إشعارات فقط، بلا كاش لملفات الواجهة)
+// Gado service worker — v4 (إشعارات فقط، بلا كاش لملفات الواجهة)
 try { importScripts('config.js'); } catch {}
 self.addEventListener('install', e => { self.skipWaiting(); });
 self.addEventListener('activate', e => { e.waitUntil(clients.claim()); });
